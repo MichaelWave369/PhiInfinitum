@@ -1,0 +1,32 @@
+import { chromium } from 'playwright-core';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+try{
+const page=await browser.newPage({viewport:{width:1440,height:900},acceptDownloads:true});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+await page.goto(process.env.PHI_LAB_URL||'http://127.0.0.1:4173');await page.getByText('Recursive Formation Laboratory').waitFor();
+assert.equal(await page.getByRole('button',{name:/Select pocket/}).count(),19);
+await page.getByRole('button',{name:'Step +1'}).click();
+assert.equal(await page.locator('.mono').textContent(),'TICK 000001');
+await page.getByRole('button',{name:'Select pocket 0,0',exact:true}).click();
+await page.getByRole('button',{name:'Disengage pocket',exact:true}).click();
+await page.getByRole('button',{name:'Engage pocket',exact:true}).waitFor();
+await page.getByRole('button',{name:'Open nested formation'}).click();
+assert.equal(await page.getByRole('button',{name:/Select pocket/}).count(),7);
+await page.getByRole('button',{name:'Parent'}).click();
+await page.getByRole('button',{name:'Rotate',exact:false}).first().click();
+await page.getByRole('button',{name:'Mirror',exact:false}).click();
+await page.getByRole('button',{name:'Run',exact:false}).click();
+await page.waitForTimeout(150);
+await page.getByRole('button',{name:'Pause',exact:false}).click();
+assert.ok(Number((await page.locator('.mono').textContent()).split(' ')[1])>1);
+const downloadPromise=page.waitForEvent('download');await page.getByRole('button',{name:'Export evidence'}).click();
+const download=await downloadPromise;assert.match(download.suggestedFilename(),/^phiinfinitum-tick-\d+\.json$/);
+await page.getByLabel('Topology').selectOption('square');
+assert.equal(await page.getByRole('button',{name:/Select pocket/}).count(),13);
+await page.getByLabel('Recursion depth').selectOption('3');
+await page.setViewportSize({width:390,height:844});
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+assert.deepEqual(errors,[]);
+console.log('Chromium smoke passed: 19/7/13 nodes, step/run/pause, isolation, drilldown, symmetry, export, mobile no overflow, no page errors.');
+} finally {await browser.close();}

@@ -1,5 +1,42 @@
-# ΦInfinitum
+# ΦInfinitum — Recursive Holographic Formation Machine
 
-Recursive Holographic Formation Machine — experimental PHI369 Labs research.
+**Operation First Formation · R0.1.0 candidate · PHI369 Labs**
 
-Operation First Formation will establish a reproducible computational substrate. No performance, physical holography, or emergence claims are established by this repository's existence.
+A research platform for programmable computational formations: recursive pockets, geometric symmetry, weighted clutch coupling, phase dynamics, and reconstructible state. Start with a transparent CPU model and measure before optimizing.
+
+## Run the laboratory
+
+Requires Node.js 22.12+ (Node 24 recommended).
+
+```sh
+npm ci
+npm run dev
+# Open the local URL printed by Vite.
+npm test
+npm run build
+npm run benchmark
+```
+
+The React/SVG laboratory runs locally with no runtime network services. Change square/hex topology, root radius and recursion depth; run or single-step; adjust horizontal/vertical coupling and phase coupling; rotate/mirror state; select and disengage individual pockets; descend into nested formations; inspect telemetry and export a JSON snapshot. Reset restores the seed and default controls. A topology/seed change starts a new formation.
+
+Browser verification: run `npx playwright-core install chromium`, start `npm run preview -- --port 4173`, then `npm run test:browser` in another terminal. Use `CHROMIUM_PATH` if using an existing browser.
+
+## Research boundary
+
+This is an explicit graph diffusion and coupled-oscillator model, not a new physical theory, proof of holography, intelligence, or speedup. Decimal scale labels represent hierarchy, not physical sizes. Symmetry reconstruction is reversible permutation, not recovery of arbitrary missing information. Fixed isolation addresses can break symmetry. The UI is a view into real reference state, not a separate physics simulator.
+
+See [controlling scope and model](docs/first-formation.md), [verification protocol](docs/verification.md), and [implementation receipt](docs/receipt.md).
+
+## Operations
+
+| Operation | Status |
+|---|---|
+| First Formation | CPU reference + interactive laboratory candidate |
+| First Tessellation | Initial square/hex graph implemented; matched-size experiments deferred |
+| First Resonance | Initial coupled phases implemented; rhythmic attention and neuroscience validation deferred |
+| First Engagement | Initial weighted and per-pocket clutch implemented; dynamic edge rules deferred |
+| First Projection | Reversible discrete symmetry implemented; higher-dimensional projection deferred |
+
+XiPhiOmega, Altermath, Nested Bubble/Blob Gear, Infinite Pocket Square Hologram Mesh, PhiStream, PhiGenesis, and PhiEpisteme are intended research relationships, not imported dependencies. Rust, CUDA, OpenCL, NPU and external repository integration are deferred pending independent validation and profiling.
+
+Human release authority remains with the creator.
