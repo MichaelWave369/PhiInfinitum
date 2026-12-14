@@ -31,3 +31,24 @@ Run `node --test test/first-machine-pockets.test.js`. The hand-computed
 impulse and omission examples check reconstruction independently of merely
 comparing a forward transform to its own inverse. Full recursion is the
 reference against which a later selective-refinement path can be compared.
+
+## Φ05 · Selective refinement
+
+`inspectPocketSquare(packet, [8, 5], { expand: true })` descends from the
+root into child 8 and then child 5, and opens only that pocket's nine
+immediate children. Digits 0–8 address each 3×3 split in row-major order;
+the empty address is the root. Bounds use a zero-based raster origin.
+The result exposes exact means and which internal records were read.
+A leaf mean is its exact cell value.
+
+Internal records are laid out in pre-order. At parent index j, a child of
+side s and digit c starts at j + 1 + c(s²−1)/8, since each preceding sibling
+has (s²−1)/8 internal records. This enables direct indexed lookup without
+scanning the other records. An address of length k reads k residual
+records, plus one when opening a non-leaf's immediate children. For a
+27×27 square, a leaf lookup reads three of 91 internal records. These are
+logical accesses in memory, not disk I/O, compression or a speed benchmark;
+packet construction still visits the entire source. Only visited records
+are validated. Use full reconstruction if all records must be validated.
+No packet format or visual-lab changes; this is the exact reader that a
+future zoom view can call.
