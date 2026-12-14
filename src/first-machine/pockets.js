@@ -54,28 +54,34 @@ export function decomposePocketSquare(values, depth) {
   return Object.freeze({ schema: SCHEMA, depth, common, pockets: Object.freeze(pockets) });
 }
 
-/** Restore every cell. This validates shape, not artifact authenticity. */
-export function reconstructPocketSquare(packet) {
+function validatePacket(packet) {
   if (!packet || packet.schema !== SCHEMA) throw new TypeError('Invalid pocket schema');
   const side = sideAt(packet.depth);
   const expected = (side ** 2 - 1) / 8;
   if (!Array.isArray(packet.pockets) || packet.pockets.length !== expected) {
     throw new TypeError('Invalid internal pocket count');
   }
-  // Each source denominator is at most 64 bits. Even with disjoint
-  // denominators, the product plus averaging and numerator growth fits here.
+  // Source denominators can be disjoint, so budget for their product.
   const bits = 64 * side ** 2 + 96;
   assertScalar(packet.common, bits);
-  const pockets = Array.from(packet.pockets, residuals => {
-    if (!Array.isArray(residuals) || residuals.length !== 8) {
-      throw new TypeError('Each internal pocket needs eight residuals');
-    }
-    return Array.from(residuals, value => {
-      assertScalar(value, bits);
-      return value;
-    });
-  });
+  return {side, bits};
+}
 
+function readResiduals(packet, index, bits) {
+  const residuals = packet.pockets[index];
+  if (!Array.isArray(residuals) || residuals.length !== 8) {
+    throw new TypeError('Each internal pocket needs eight residuals');
+  }
+  const first = Array.from(residuals, value => {
+    assertScalar(value, bits);
+    return value;
+  });
+  return [...first, sum(first).neg()];
+}
+
+/** Restore every cell. This validates shape, not artifact authenticity. */
+export function reconstructPocketSquare(packet) {
+  const {side, bits} = validatePacket(packet);
   const output = Array(side ** 2);
   let index = 0;
   function restore(row, column, width, common) {
@@ -83,14 +89,65 @@ export function reconstructPocketSquare(packet) {
       output[row * side + column] = common;
       return;
     }
-    const first = pockets[index++];
-    const residuals = [...first, sum(first).neg()];
+    const residuals = readResiduals(packet, index++, bits);
     let child = 0;
     visitChildren(row, column, width, (r, c, w) =>
       restore(r, c, w, common.add(residuals[child++])));
   }
   restore(0, 0, side, packet.common);
   return Object.freeze(output);
+}
+
+/**
+ * Read the exact mean of one pocket, optionally opening its nine immediate
+ * children. Sibling subtrees are not traversed or validated.
+ */
+export function inspectPocketSquare(packet, address = [], { expand = false } = {}) {
+  const {side, bits} = validatePacket(packet);
+  if (!Array.isArray(address) || address.length > packet.depth) {
+    throw new TypeError('Invalid pocket address length');
+  }
+  const path = Array.from(address);
+  if (!path.every(digit => Number.isInteger(digit) && digit >= 0 && digit < 9)) {
+    throw new TypeError('Pocket address digits must be integers from 0 through 8');
+  }
+  if (typeof expand !== 'boolean') throw new TypeError('Expand must be a boolean');
+
+  let row = 0, column = 0, size = side, index = 0, common = packet.common;
+  const readIndices = [];
+  function read(index) {
+    readIndices.push(index);
+    return readResiduals(packet, index, bits);
+  }
+
+  for (const digit of path) {
+    common = common.add(read(index)[digit]);
+    size /= 3;
+    row += Math.floor(digit / 3) * size;
+    column += digit % 3 * size;
+    index += 1 + digit * (size ** 2 - 1) / 8;
+  }
+
+  let children = null;
+  if (expand && size > 1) {
+    const sizeOfChild = size / 3;
+    children = Object.freeze(read(index).map((residual, digit) => Object.freeze({
+      digit, row: row + Math.floor(digit / 3) * sizeOfChild,
+      column: column + digit % 3 * sizeOfChild, size: sizeOfChild,
+      common: common.add(residual)
+    })));
+  }
+
+  const receipt = Object.freeze({
+    schema: 'phiinfinitum.pocket-inspection-receipt.v1',
+    validationScope: 'visited-records-only',
+    recordIndices: Object.freeze(readIndices),
+    recordsRead: readIndices.length,
+    internalRecords: packet.pockets.length
+  });
+  return Object.freeze({
+    address: Object.freeze(path), row, column, size, common, children, receipt
+  });
 }
 
 /** Reconstruct and check every cell against the original exact values. */
