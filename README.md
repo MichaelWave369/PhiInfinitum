@@ -21,6 +21,10 @@ The React/SVG laboratory runs locally with no runtime network services. Change s
 
 Browser verification: run `npx playwright-core install chromium`, start `npm run preview -- --port 4173`, then `npm run test:browser` in another terminal. Use `CHROMIUM_PATH` if using an existing browser.
 
+## First Machine
+
+[Φ04 · Pocket Square](docs/research/phi04-pocket-square.md) splits and reconstructs bounded rational grids exactly. It is a separate reference module; the interactive laboratory does not use it yet.
+
 ## Research boundary
 
 This is an explicit graph diffusion and coupled-oscillator model, not a new physical theory, proof of holography, intelligence, or speedup. Decimal scale labels represent hierarchy, not physical sizes. Symmetry reconstruction is reversible permutation, not recovery of arbitrary missing information. Fixed isolation addresses can break symmetry. The UI is a view into real reference state, not a separate physics simulator.
