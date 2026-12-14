@@ -1,0 +1,6 @@
+# Φ02 — Complementary Gearbox candidate
+PR #4 merge confirmed. Reuses Φ00 contracts and Φ01 phase operators. All arithmetic is exact over Q. Projection P± retains coordinates with the corresponding sign; P±=(I±M)/2, P±²=P±, P+P-=0 and P++P-=I. Reconstruction validates complementary support but does not prove shared provenance of the two observations. The caller must supply sectors from the same original state for recovery of that state.
+
+With S e_k=e_(k+1), MS²=-S²M and MS²MS^-2=-I. Execution sequences are listed in application order (rightmost matrix first). The commutator loop is algebraic, not physical holonomy. Pair operators X(a,b)=(b,a), Z(a,b)=(a,-b), J(a,b)=(-b,a) satisfy J=XZ, J²=-I and J^4=I. This is a real-pair representation of multiplication by i, not a general complex domain implementation.
+
+Six test cases cover all phase basis vectors, mixed rational states, projection and reconstruction, commutators, pair identities, invalid inputs and receipts. Run node --test test/first-machine-gearbox.test.js, npm test and npm run build. Tests and CI not yet verified. Sequence receipts are per-operation runtime evidence, not universal proof or cryptographic provenance. No dependencies or UI changes. Next Φ03: exact domain promotion.
