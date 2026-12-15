@@ -1,5 +1,5 @@
 import { Rational } from './contracts.js';
-import { decomposePocketSquare, transferPocketLeaves } from './pockets.js';
+import { decomposePocketSquare, inspectPocketSquare, transferPocketLeaves } from './pockets.js';
 
 export const REPLAY_DEPTH = 3;
 export const MAX_REPLAY_OPERATIONS = 32;
@@ -49,19 +49,31 @@ function encodeState(packet) {
     Object.freeze(packet.pockets.map(record => Object.freeze(record.map(String))))]);
 }
 
-function compute(fixture, list) {
+function topMeans(packet) {
+  return Object.freeze(inspectPocketSquare(packet, [], { expand: true }).children
+    .map(child => String(child.common)));
+}
+
+function compute(fixture, list, includeSteps = false) {
   if (!Array.isArray(list) || list.length < 1 || list.length > MAX_REPLAY_OPERATIONS) {
     throw new RangeError('Replay must contain 1 to 32 transfers');
   }
   const operations = Object.freeze(Array.from(list, operation));
   let packet = createReplayFixture(fixture);
+  const steps = [];
+  let before = includeSteps ? topMeans(packet) : null;
   const receipts = operations.map(({ from, to, amount }) => {
     const [n, d = '1'] = amount.split('/');
     const next = transferPocketLeaves(packet, from, to, new Rational(n, d));
     packet = next.packet;
+    if (includeSteps) {
+      const after = topMeans(packet);
+      steps.push(Object.freeze({ receipt: next.receipt, before, after }));
+      before = after;
+    }
     return next.receipt;
   });
-  return Object.freeze({ operations, packet, receipts: Object.freeze(receipts) });
+  return Object.freeze({ operations, packet, receipts: Object.freeze(receipts), steps: Object.freeze(steps) });
 }
 
 function matches(actual, expected) {
@@ -77,19 +89,19 @@ export function makePocketReplay(fixture, list, observedPacket) {
 }
 
 /** Rerun commands from the named v1 fixture and compare every coefficient. */
-export function verifyPocketReplay(envelope) {
+export function verifyPocketReplay(envelope, { includeSteps = false } = {}) {
   if (!hasFields(envelope, ['schema', 'fixture', 'operations', 'result']) || envelope.schema !== SCHEMA) {
     throw new TypeError('Invalid pocket replay envelope');
   }
-  const { packet, receipts } = compute(envelope.fixture, envelope.operations);
+  const { packet, receipts, steps } = compute(envelope.fixture, envelope.operations, includeSteps);
   if (!matches(envelope.result, encodeState(packet))) throw new Error('Recorded final state does not match replay');
-  return Object.freeze({ packet, receipts });
+  return Object.freeze({ packet, receipts, ...(includeSteps ? { fixture: envelope.fixture, steps } : {}) });
 }
 
-export function readPocketReplay(bytes) {
+export function readPocketReplay(bytes, options) {
   if (!(bytes instanceof Uint8Array) || bytes.byteLength > MAX_REPLAY_BYTES) {
     throw new RangeError('Replay JSON must be no larger than 512 KiB');
   }
   const envelope = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-  return verifyPocketReplay(envelope);
+  return verifyPocketReplay(envelope, options);
 }

@@ -93,3 +93,22 @@ test('fresh CLI process verifies a real JSON file and refuses a tampered result'
     assert.match(bad.stderr, /Recorded final state does not match replay/);
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
+
+test('step inspection exposes exact top-level means only after final-state verification', () => {
+  const envelope = exportRecord();
+  assert.equal(verifyPocketReplay(envelope).steps, undefined);
+  const { fixture, steps } = verifyPocketReplay(envelope, { includeSteps: true });
+  assert.equal(fixture, 'impulse');
+  assert.equal(steps.length, 2);
+  const expectedBefore = ['0', '0', '0', '0', '0', '0', '0', '0', '9'];
+  const expectedAfter = ['1/243', '0', '0', '0', '0', '0', '0', '0', '2186/243'];
+  assert.deepEqual(steps[0].before, expectedBefore);
+  assert.deepEqual(steps[0].after, expectedAfter);
+  assert.deepEqual(steps[1].before, expectedAfter);
+  assert.deepEqual(steps[1].after, expectedAfter);
+  assert.equal(steps[1].receipt.source.after, '-1/15');
+  assert.ok(Object.isFrozen(steps[0].after));
+  const changed = structuredClone(envelope);
+  changed.result[1] = '2';
+  assert.throws(() => verifyPocketReplay(changed, { includeSteps: true }), /Recorded final state/);
+});

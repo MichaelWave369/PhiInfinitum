@@ -78,8 +78,40 @@ function TransferReceipt({ receipt, open }) {
   </div>;
 }
 
+function ReplayStepInspector({ steps, fixture }) {
+  const [index, setIndex] = useState(0);
+  const { receipt, before, after } = steps[index];
+  return <section className="exact-replay-steps" aria-label="Verified replay steps">
+    <p>Verified file · {REPLAY_FIXTURES[fixture]}</p>
+    <div className="exact-replay-nav">
+      <button type="button" onClick={() => setIndex(index - 1)} disabled={index === 0}>Previous step</button>
+      <label>Replay step<select value={index} onChange={e => setIndex(Number(e.target.value))}>
+        {steps.map((_, i) => <option key={i} value={i}>Step {i + 1} of {steps.length}</option>)}
+      </select></label>
+      <button type="button" onClick={() => setIndex(index + 1)} disabled={index === steps.length - 1}>Next step</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true">
+      <h3>Step {index + 1}: transfer {receipt.amount}</h3>
+      <p>Source {receipt.source.address.join(' / ')}: {receipt.source.before} → {receipt.source.after}</p>
+      <p>Target {receipt.target.address.join(' / ')}: {receipt.target.before} → {receipt.target.after}</p>
+      <p>Shared pocket ({receipt.sharedAddress.join(' / ') || 'Root'}) mean: {receipt.sharedMeanAfter} (unchanged)</p>
+      <p>Root mean: {receipt.rootMeanAfter} (unchanged) · Records changed: {receipt.changedRecords.join(', ')}</p>
+    </div>
+    <h3>Top-level pocket means</h3>
+    <p>Highlighted pockets changed their mean. A transfer inside one pocket can leave all nine means unchanged.</p>
+    <ol className="exact-replay-grid" start={0}>
+      {before.map((value, digit) => <li key={digit} className={value !== after[digit] ? 'changed' : undefined}>
+        <span>Pocket {digit}</span>
+        <strong>{value !== after[digit] ? value + ' → ' + after[digit] : value}</strong>
+        <small>{value !== after[digit] ? 'Changed' : 'Unchanged'}</small>
+      </li>)}
+    </ol>
+  </section>;
+}
+
 function ReplayControls({ fixture, edit }) {
   const [check, setCheck] = useState('');
+  const [trace, setTrace] = useState(null);
   const selection = useRef(0);
   const count = edit?.operations.length ?? 0;
   const exportReplay = () => {
@@ -104,12 +136,15 @@ function ReplayControls({ fixture, edit }) {
     const file = event.target.files[0];
     event.target.value = '';
     if (!file) return;
+    setTrace(null);
     setCheck('Checking replay…');
     try {
       if (file.size > MAX_REPLAY_BYTES) throw new Error('File is larger than 512 KiB');
-      const { receipts, packet } = readPocketReplay(new Uint8Array(await file.arrayBuffer()));
-      if (request === selection.current) setCheck(
-        'Replay matches: ' + receipts.length + ' transfers, ' + (1 + 8 * packet.pockets.length) + ' exact coefficients.');
+      const { receipts, packet, steps, fixture: fileFixture } = readPocketReplay(new Uint8Array(await file.arrayBuffer()), { includeSteps: true });
+      if (request === selection.current) {
+        setCheck('Replay matches: ' + receipts.length + ' transfers, ' + (1 + 8 * packet.pockets.length) + ' exact coefficients.');
+        setTrace({ request, steps, fixture: fileFixture });
+      }
     } catch (error) {
       if (request === selection.current) setCheck('Replay refused: ' + error.message);
     }
@@ -124,6 +159,7 @@ function ReplayControls({ fixture, edit }) {
       <label>Verify pocket replay file<input type="file" accept=".json,application/json" onChange={verify} /></label>
     </div>
     <p aria-live="polite">{check}</p>
+    {trace && <ReplayStepInspector key={trace.request} steps={trace.steps} fixture={trace.fixture} />}
   </div>;
 }
 

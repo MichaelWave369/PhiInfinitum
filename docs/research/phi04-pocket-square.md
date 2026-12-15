@@ -130,3 +130,16 @@ the file came from a particular person, that those operations actually
 occurred in the recorded order, or that a self-consistently rewritten
 file can be detected. Commuting transfers can produce the same end
 state in a different order, with different intermediate receipts.
+
+## Φ10 · Verified replay step inspector
+
+After selecting a replay file and verifying its complete final state,
+inspect individual steps with Previous, Next or the step selector.
+Each step shows source and target values, the unchanged shared and root
+means, changed record indices, and a 3×3 grid of before/after top-level
+means. A move between different top-level pockets changes two of those
+means; a move within one leaves all nine means intact even when two
+leaf values change. Step data is derived anew, not read from claims in
+the file. Selection never rewinds or edits the active grid. A rejected
+file clears the previously displayed trace. The v1 export format and
+CLI result are unchanged.
