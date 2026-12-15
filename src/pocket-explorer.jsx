@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Rational } from './first-machine/contracts.js';
-import { decomposePocketSquare, inspectPocketSquare, transferPocketSibling } from './first-machine/pockets.js';
+import { decomposePocketSquare, inspectPocketSquare, transferPocketSibling, transferPocketLeaves } from './first-machine/pockets.js';
 
 const depth = 3;
 const cellCount = 9 ** depth;
@@ -9,9 +9,11 @@ const fixtures = {
   ramp: { label: 'Signed rational ramp', value: i => new Rational(i - 364, 7) }
 };
 
-function SiblingClutch({ address, packet, onTransfer }) {
+function PocketClutch({ address, packet, onTransfer }) {
   const from = address.at(-1);
   const [to, setTo] = useState(from === 0 ? 1 : from - 1);
+  const [mode, setMode] = useState('sibling');
+  const [target, setTarget] = useState(address.every(digit => digit === 0) ? '8/8/8' : '0/0/0');
   const [amount, setAmount] = useState('1/3');
   const [error, setError] = useState('');
   const submit = event => {
@@ -23,20 +25,34 @@ function SiblingClutch({ address, packet, onTransfer }) {
       return;
     }
     try {
-      onTransfer(transferPocketSibling(packet, address.slice(0, -1), from, to,
-        new Rational(match[1], match[2] ?? '1')));
+      const quantity = new Rational(match[1], match[2] ?? '1');
+      if (mode === 'address') {
+        const digits = target.trim().split('/').map(digit => digit.trim());
+        if (digits.length !== depth || !digits.every(digit => /^[0-8]$/.test(digit))) {
+          setError('Enter three pocket digits from 0 to 8, separated by slashes.');
+          return;
+        }
+        onTransfer(transferPocketLeaves(packet, address, digits.map(Number), quantity));
+      } else {
+        onTransfer(transferPocketSibling(packet, address.slice(0, -1), from, to, quantity));
+      }
     } catch (error) {
       setError(error.message);
     }
   };
-  return <form className="exact-clutch" onSubmit={submit} aria-label="Exact sibling clutch">
-    <h3>Exact sibling clutch</h3>
-    <p>Subtract an amount from this cell and add it to a sibling. Signed values may go below zero.</p>
+  return <form className="exact-clutch" onSubmit={submit} aria-label="Exact pocket clutch">
+    <h3>Exact pocket clutch</h3>
+    <p>Subtract an amount from this cell and add it to another leaf. Signed values may go below zero.</p>
     <div className="exact-clutch-controls">
-      <label>Target sibling<select value={to} onChange={e => setTo(Number(e.target.value))}>
+      <label>Transfer mode<select value={mode} onChange={e => { setMode(e.target.value); setError(''); }}>
+        <option value="sibling">Sibling cell</option>
+        <option value="address">Any leaf by address</option>
+      </select></label>
+      {mode === 'address' ? <label>Target leaf address<input type="text" value={target}
+        maxLength={13} onChange={e => setTarget(e.target.value)} /></label> : <label>Target sibling<select value={to} onChange={e => setTo(Number(e.target.value))}>
         {Array.from({ length: 9 }, (_, digit) => digit).filter(digit => digit !== from)
           .map(digit => <option key={digit} value={digit}>Child {digit}</option>)}
-      </select></label>
+      </select></label>}
       <label>Exact transfer amount<input type="text" maxLength={19} value={amount}
         onChange={e => setAmount(e.target.value)} /></label>
       <button type="submit">Apply exact transfer</button>
@@ -45,15 +61,22 @@ function SiblingClutch({ address, packet, onTransfer }) {
   </form>;
 }
 
-function TransferReceipt({ receipt }) {
+function TransferReceipt({ receipt, open }) {
   const change = (label, cell) =>
     <p>{label} {cell.address.join(' / ')}: {cell.before} → {cell.after}</p>;
   return <div className="exact-clutch-receipt" role="status">
     <h3>Last exact transfer</h3>
     {change('Source', receipt.source)}
     {change('Target', receipt.target)}
-    <p>Parent mean unchanged: {receipt.parentMeanAfter} · Root mean unchanged: {receipt.rootMeanAfter}</p>
-    <p>One residual record changed · {receipt.storedResidualsChanged} stored coefficients updated</p>
+    {receipt.changedRecords ? <>
+      <p>Shared pocket ({receipt.sharedAddress.join(' / ') || 'Root'}) mean unchanged: {receipt.sharedMeanAfter}</p>
+      <p>Root mean unchanged: {receipt.rootMeanAfter} · {receipt.changedRecords.length} of {receipt.internalRecords} residual records changed</p>
+      <p>Changed record indices: {receipt.changedRecords.join(', ')}</p>
+    </> : <>
+      <p>Parent mean unchanged: {receipt.parentMeanAfter} · Root mean unchanged: {receipt.rootMeanAfter}</p>
+      <p>One residual record changed · {receipt.storedResidualsChanged} stored coefficients updated</p>
+    </>}
+    <div><button type="button" onClick={() => open(receipt.target.address)}>Open transfer target</button></div>
   </div>;
 }
 
@@ -103,8 +126,8 @@ export function ExactPocketExplorer() {
         <span>Open child {child.digit}</span><strong>{String(child.common)}</strong>
       </button>)}
     </div>}
-    {!view.children && <SiblingClutch key={fixture + ':' + address.join('.')} address={address}
+    {!view.children && <PocketClutch key={fixture + ':' + address.join('.')} address={address}
       packet={packet} onTransfer={setEdit} />}
-    {edit && <TransferReceipt receipt={edit.receipt} />}
+    {edit && <TransferReceipt receipt={edit.receipt} open={open} />}
   </section>;
 }
