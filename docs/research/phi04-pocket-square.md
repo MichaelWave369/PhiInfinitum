@@ -63,3 +63,26 @@ return to the root without reconstructing the square. Each view shows
 its exact mean or cell value, bounds and number of residual records read.
 The source fixtures are built in memory, not imported from the live
 formation. The explorer does not alter the formation or its export.
+
+## Φ07 · Exact sibling clutch
+
+At a leaf, transfer a positive rational amount t to another leaf under
+the same 3×3 parent: subtract t from the source and add it to the target.
+These are signed numbers, not balances with a nonnegative floor. The
+parent's nine-cell sum is unchanged, so the parent mean, all ancestor
+means and other cells remain unchanged. Only one internal record is
+replaced: two coefficients change if both child digits are 0–7, or one
+if digit 8 is involved because its residual is implied. The packet's
+top-level record array is copied; the operation is not a sublinear
+allocation claim. The reverse transfer restores the original packet for
+the tested bounded inputs. The operation checks visited records and does
+not authenticate or certify untouched subtrees.
+
+Try the corner impulse: open 8 → 8 → 8 and apply the default 1/3 transfer
+to child 7. Source 729 becomes 2186/3; target 0 becomes 1/3. The shared
+parent mean stays 81 and the root mean stays 1. The UI retains the most
+recent receipt in memory until reset or a fixture change. No persistence,
+external input, or change to the separate live formation is implied.
+
+`node --test test/first-machine-pocket-clutch.test.js` checks every ordered
+pair under three parents against independently updated row-major grids.

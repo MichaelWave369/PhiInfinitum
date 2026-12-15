@@ -166,3 +166,47 @@ export function evaluatePocketSquare(values, depth) {
     })
   });
 }
+
+/**
+ * Move a positive exact amount between two sibling leaves. Only their shared
+ * parent record changes; the packet's common component is retained.
+ */
+export function transferPocketSibling(packet, parentAddress, from, to, amount) {
+  if (![from, to].every(digit => Number.isInteger(digit) && digit >= 0 && digit < 9) || from === to) {
+    throw new TypeError('Choose two different child digits from 0 through 8');
+  }
+  assertScalar(amount, 64);
+  if (amount.n <= 0n) throw new RangeError('Transfer amount must be positive');
+  const { bits } = validatePacket(packet);
+  const before = inspectPocketSquare(packet, parentAddress, { expand: true });
+  if (before.size !== 3) throw new RangeError('Transfers require a shared 3×3 leaf parent');
+
+  const changedRecord = before.receipt.recordIndices.at(-1);
+  const oldValues = before.children.map(child => child.common);
+  const expected = oldValues.map((value, digit) =>
+    digit === from ? value.add(amount.neg()) : digit === to ? value.add(amount) : value);
+  const residuals = expected.map(value => value.add(before.common.neg()));
+  residuals.forEach(value => assertScalar(value, bits));
+  const records = packet.pockets.slice();
+  records[changedRecord] = Object.freeze(residuals.slice(0, 8));
+  const updated = Object.freeze({ ...packet, pockets: Object.freeze(records) });
+  const after = inspectPocketSquare(updated, before.address, { expand: true });
+  const newValues = after.children.map(child => child.common);
+  if (!after.common.eq(before.common) || !sum(newValues).eq(sum(oldValues))
+    || !newValues.every((value, digit) => value.eq(expected[digit]))) {
+    throw new Error('Exact sibling transfer invariant failed');
+  }
+  const change = digit => Object.freeze({
+    address: Object.freeze([...before.address, digit]),
+    before: String(oldValues[digit]), after: String(newValues[digit])
+  });
+  const receipt = Object.freeze({
+    schema: 'phiinfinitum.pocket-clutch-receipt.v1',
+    validationScope: 'visited-records-only',
+    amount: String(amount), source: change(from), target: change(to),
+    parentMeanBefore: String(before.common), parentMeanAfter: String(after.common),
+    rootMeanBefore: String(packet.common), rootMeanAfter: String(updated.common),
+    changedRecord, storedResidualsChanged: from === 8 || to === 8 ? 1 : 2
+  });
+  return Object.freeze({ packet: updated, receipt });
+}
