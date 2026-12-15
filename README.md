@@ -29,6 +29,10 @@ Browser verification: run `npx playwright-core install chromium`, start `npm run
 node scripts/verify-pocket-replay.mjs phiinfinitum-pocket-replay-v1.json
 ```
 
+[Φ11 · Bidirectional Relational Geometry](docs/research/phi11-bidirectional-geometry.md)
+adds an exact signed-index Fibonacci model and an observation/reconstruction
+experiment, plus a research register for the broader questions.
+
 ## Research boundary
 
 This is an explicit graph diffusion and coupled-oscillator model, not a new physical theory, proof of holography, intelligence, or speedup. Decimal scale labels represent hierarchy, not physical sizes. Symmetry reconstruction is reversible permutation, not recovery of arbitrary missing information. Fixed isolation addresses can break symmetry. The UI is a view into real reference state, not a separate physics simulator.
