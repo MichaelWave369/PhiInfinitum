@@ -86,3 +86,26 @@ external input, or change to the separate live formation is implied.
 
 `node --test test/first-machine-pocket-clutch.test.js` checks every ordered
 pair under three parents against independently updated row-major grids.
+
+## Φ08 · Cross-pocket clutch
+
+At any leaf, choose **Any leaf by address** and enter another leaf's
+three-digit path. Moving t from one leaf to the other changes the mean of
+a subtree by −t/n or +t/n if it contains just the source or just the
+destination, where n is its number of cells. Mean deltas are zero if a
+subtree contains both or neither. For each affected record, subtract
+the parent mean delta from each child mean delta to obtain the residual
+delta; the ninth residual remains implicit.
+
+Only the union of the two internal paths at and below the nearest shared
+pocket is modified. Its mean and all ancestor means remain constant, but
+the two separated branches can have different means afterward. The
+top-level array of record references is copied; unrelated records are not
+decoded or certified. The receipt lists modified record indices, not
+physical I/O or a performance measurement.
+
+In Corner impulse, move 1/3 from 8 / 8 / 8 to 0 / 0 / 0. The changed
+record indices are 0, 1, 2, 81 and 90 of 91 records. Root mean remains 1.
+Use **Open transfer target** to inspect the destination. Invalid addresses
+leave the current edit state unchanged; switching fixture or pressing
+**Reset exact fixture edits** restores the original fixture.

@@ -23,7 +23,7 @@ Browser verification: run `npx playwright-core install chromium`, start `npm run
 
 ## First Machine
 
-[Φ04 · Pocket Square](docs/research/phi04-pocket-square.md) splits and reconstructs bounded rational grids exactly. Open **Exact Pocket Explorer** in the lab to drill through a corner impulse or signed rational ramp. At a leaf, the **Exact sibling clutch** transfers a rational amount to another cell under the same parent, with a before/after receipt and a reset. The explorer is separate from the floating-point formation simulation.
+[Φ04 · Pocket Square](docs/research/phi04-pocket-square.md) splits and reconstructs bounded rational grids exactly. Open **Exact Pocket Explorer** in the lab to drill through a corner impulse or signed rational ramp. At a leaf, the **Exact pocket clutch** transfers a rational amount to a sibling or any other leaf by its address, with a before/after receipt and a reset. The explorer is separate from the floating-point formation simulation.
 
 ## Research boundary
 

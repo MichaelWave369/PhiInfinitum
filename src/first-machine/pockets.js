@@ -210,3 +210,80 @@ export function transferPocketSibling(packet, parentAddress, from, to, amount) {
   });
   return Object.freeze({ packet: updated, receipt });
 }
+
+/**
+ * Transfer between distinct leaves in a bounded square. A subtree that
+ * contains exactly one endpoint gains or loses amount / its cell count
+ * in its mean. Convert those mean deltas to residual deltas on the paths.
+ */
+export function transferPocketLeaves(packet, sourceAddress, targetAddress, amount) {
+  assertScalar(amount, 64);
+  if (amount.n <= 0n) throw new RangeError('Transfer amount must be positive');
+  const { bits } = validatePacket(packet);
+  if (!Array.isArray(sourceAddress) || !Array.isArray(targetAddress) || !packet.depth
+    || sourceAddress.length !== packet.depth || targetAddress.length !== packet.depth) {
+    throw new TypeError('Both addresses must identify exact leaves');
+  }
+  const source = inspectPocketSquare(packet, sourceAddress);
+  const target = inspectPocketSquare(packet, targetAddress);
+  const shared = [];
+  for (let i = 0; i < packet.depth && source.address[i] === target.address[i]; i++) {
+    shared.push(source.address[i]);
+  }
+  if (shared.length === packet.depth) throw new TypeError('Choose two different leaves');
+
+  const deltas = new Map();
+  function contribute(view, signedAmount) {
+    const indices = view.receipt.recordIndices;
+    for (let i = shared.length; i < indices.length; i++) {
+      const index = indices[i];
+      const childArea = 9 ** (packet.depth - i - 1);
+      if (!deltas.has(index)) deltas.set(index, Array(9).fill(ZERO));
+      const delta = deltas.get(index);
+      const digit = view.address[i];
+      delta[digit] = delta[digit].add(signedAmount.mul(new Rational(1, childArea)));
+    }
+  }
+  contribute(source, amount.neg());
+  contribute(target, amount);
+
+  const records = packet.pockets.slice();
+  let storedResidualsChanged = 0;
+  const changedRecords = [...deltas.keys()].sort((a, b) => a - b);
+  for (const index of changedRecords) {
+    const delta = deltas.get(index);
+    const parentDelta = sum(delta).mul(NINTH);
+    const before = readResiduals(packet, index, bits);
+    const after = before.map((r, i) => r.add(delta[i]).add(parentDelta.neg()));
+    after.forEach(r => assertScalar(r, bits));
+    if (sum(after).n !== 0n) throw new Error('Residual sum invariant failed');
+    const stored = after.slice(0, 8);
+    storedResidualsChanged += stored.filter((r, i) => !r.eq(before[i])).length;
+    records[index] = Object.freeze(stored);
+  }
+  const updated = Object.freeze({ ...packet, pockets: Object.freeze(records) });
+  const sourceAfter = inspectPocketSquare(updated, source.address).common;
+  const targetAfter = inspectPocketSquare(updated, target.address).common;
+  const boundaryBefore = inspectPocketSquare(packet, shared).common;
+  const boundaryAfter = inspectPocketSquare(updated, shared).common;
+  if (!sourceAfter.eq(source.common.add(amount.neg())) || !targetAfter.eq(target.common.add(amount))
+    || !boundaryBefore.eq(boundaryAfter) || !updated.common.eq(packet.common)) {
+    throw new Error('Exact cross-pocket transfer invariant failed');
+  }
+
+  const change = (before, after) => Object.freeze({
+    address: before.address, before: String(before.common), after: String(after)
+  });
+  return Object.freeze({
+    packet: updated,
+    receipt: Object.freeze({
+      schema: 'phiinfinitum.pocket-path-transfer-receipt.v1',
+      validationScope: 'visited-records-only',
+      amount: String(amount), source: change(source, sourceAfter), target: change(target, targetAfter),
+      sharedAddress: Object.freeze(shared), sharedMeanBefore: String(boundaryBefore),
+      sharedMeanAfter: String(boundaryAfter), rootMeanBefore: String(packet.common),
+      rootMeanAfter: String(updated.common), changedRecords: Object.freeze(changedRecords),
+      internalRecords: packet.pockets.length, storedResidualsChanged
+    })
+  });
+}
