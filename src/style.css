@@ -11,3 +11,10 @@
 .exact-pocket-grid button { display: grid; align-content: center; justify-items: center; min-height: 68px; min-width: 0; padding: 7px 4px; overflow-wrap: anywhere; }
 .exact-pocket-grid strong { color: #65f3dc; }
 #exact-pocket-explorer :focus-visible { outline: 2px solid #65f3dc; outline-offset: 2px; }
+.exact-explorer [aria-live], .exact-clutch-receipt { overflow-wrap: anywhere; }
+.exact-clutch, .exact-clutch-receipt { display: grid; gap: 6px; margin-top: 14px; }
+.exact-clutch-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.exact-clutch label { display: grid; gap: 5px; color: var(--muted); font-size: 12px; }
+.exact-clutch input { width: min(170px, 100%); padding: 9px; border: 1px solid var(--line); border-radius: 7px; background: #0a1423; color: inherit; }
+.exact-clutch [role=alert] { color: #ffc8a0; }
+.exact-clutch-receipt { border-left: 2px solid var(--cyan); padding-left: 12px; }

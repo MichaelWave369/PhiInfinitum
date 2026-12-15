@@ -41,6 +41,18 @@ await explorer.getByText('Exact cell: 729',{exact:true}).waitFor();
 await explorer.getByText(/Row 26, column 26/).waitFor();
 await explorer.getByText(/Residual records read: 3 of 91/).waitFor();
 assert.equal(await explorer.getByRole('button',{name:/Open child/}).count(),0);
+await explorer.getByRole('button',{name:'Apply exact transfer'}).click();
+await explorer.getByText('Exact cell: 2186/3',{exact:true}).waitFor();
+await explorer.getByRole('status').getByText('Target 8 / 8 / 7: 0 → 1/3',{exact:true}).waitFor();
+await explorer.getByRole('status').getByText(/Parent mean unchanged: 81 · Root mean unchanged: 1/).waitFor();
+await explorer.getByLabel('Exact transfer amount').fill('1/0');
+await explorer.getByRole('button',{name:'Apply exact transfer'}).click();
+assert.equal(await explorer.getByRole('alert').textContent(), 'Zero denominator');
+await explorer.getByText('Exact cell: 2186/3',{exact:true}).waitFor();
+await explorer.getByRole('button',{name:'Reset exact fixture edits'}).click();
+await explorer.getByText('Exact cell: 729',{exact:true}).waitFor();
+assert.equal(await explorer.getByRole('status').count(),0);
+
 await explorer.getByRole('button',{name:'Up one pocket'}).click();
 assert.equal(await explorer.getByRole('button',{name:/Open child/}).count(),9);
 await explorer.getByLabel('Exact grid fixture').selectOption('ramp');
