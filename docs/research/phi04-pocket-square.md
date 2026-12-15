@@ -109,3 +109,24 @@ record indices are 0, 1, 2, 81 and 90 of 91 records. Root mean remains 1.
 Use **Open transfer target** to inspect the destination. Invalid addresses
 leave the current edit state unchanged; switching fixture or pressing
 **Reset exact fixture edits** restores the original fixture.
+
+## Φ09 · Exact transfer replay
+
+The explorer records up to 32 successful transfers per fixture session;
+invalid operations are not added. **Export pocket replay** writes a
+bounded JSON file containing the built-in v1 fixture ID, ordered exact
+commands, and the observed final state as depth, root mean and the
+stored residual strings. Before export, a fresh run must agree exactly
+with that state. Reset and fixture selection discard the in-memory
+session; export first if it matters.
+
+Use **Verify pocket replay file** in the explorer or run
+`node scripts/verify-pocket-replay.mjs <file>` from the repository. Both
+take read-only JSON (maximum 512 KiB), rebuild the fixture and compare
+all 729 stored coefficients without importing changes or executing code
+from the file. A successful check says the listed operations reproduce
+the claimed state with this reference implementation. It does not say
+the file came from a particular person, that those operations actually
+occurred in the recorded order, or that a self-consistently rewritten
+file can be detected. Commuting transfers can produce the same end
+state in a different order, with different intermediate receipts.

@@ -1,15 +1,12 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Rational } from './first-machine/contracts.js';
-import { decomposePocketSquare, inspectPocketSquare, transferPocketSibling, transferPocketLeaves } from './first-machine/pockets.js';
+import { inspectPocketSquare, transferPocketSibling, transferPocketLeaves } from './first-machine/pockets.js';
+import {
+  REPLAY_DEPTH as depth, REPLAY_FIXTURES, MAX_REPLAY_OPERATIONS, MAX_REPLAY_BYTES,
+  createReplayFixture, makePocketReplay, readPocketReplay
+} from './first-machine/pocket-replay.js';
 
-const depth = 3;
-const cellCount = 9 ** depth;
-const fixtures = {
-  impulse: { label: 'Corner impulse', value: i => new Rational(i === cellCount - 1 ? cellCount : 0) },
-  ramp: { label: 'Signed rational ramp', value: i => new Rational(i - 364, 7) }
-};
-
-function PocketClutch({ address, packet, onTransfer }) {
+function PocketClutch({ address, packet, onTransfer, full }) {
   const from = address.at(-1);
   const [to, setTo] = useState(from === 0 ? 1 : from - 1);
   const [mode, setMode] = useState('sibling');
@@ -18,6 +15,7 @@ function PocketClutch({ address, packet, onTransfer }) {
   const [error, setError] = useState('');
   const submit = event => {
     event.preventDefault();
+    if (full) return;
     setError('');
     const match = /^([0-9]{1,9})(?:\/([0-9]{1,9}))?$/.exec(amount.trim());
     if (!match) {
@@ -55,7 +53,7 @@ function PocketClutch({ address, packet, onTransfer }) {
       </select></label>}
       <label>Exact transfer amount<input type="text" maxLength={19} value={amount}
         onChange={e => setAmount(e.target.value)} /></label>
-      <button type="submit">Apply exact transfer</button>
+      <button type="submit" disabled={full}>Apply exact transfer</button>
     </div>
     {error && <p role="alert">{error}</p>}
   </form>;
@@ -80,15 +78,69 @@ function TransferReceipt({ receipt, open }) {
   </div>;
 }
 
+function ReplayControls({ fixture, edit }) {
+  const [check, setCheck] = useState('');
+  const selection = useRef(0);
+  const count = edit?.operations.length ?? 0;
+  const exportReplay = () => {
+    selection.current++;
+    setCheck('');
+    try {
+      const evidence = makePocketReplay(fixture, edit.operations, edit.packet);
+      const blob = new Blob([JSON.stringify(evidence) + '\n'], { type: 'application/json' });
+      if (blob.size > MAX_REPLAY_BYTES) throw new Error('Replay exceeds the download limit');
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'phiinfinitum-pocket-replay-v1.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) {
+      setCheck('Export refused: ' + error.message);
+    }
+  };
+  const verify = async event => {
+    const request = ++selection.current;
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    setCheck('Checking replay…');
+    try {
+      if (file.size > MAX_REPLAY_BYTES) throw new Error('File is larger than 512 KiB');
+      const { receipts, packet } = readPocketReplay(new Uint8Array(await file.arrayBuffer()));
+      if (request === selection.current) setCheck(
+        'Replay matches: ' + receipts.length + ' transfers, ' + (1 + 8 * packet.pockets.length) + ' exact coefficients.');
+    } catch (error) {
+      if (request === selection.current) setCheck('Replay refused: ' + error.message);
+    }
+  };
+  return <div className="exact-clutch">
+    <h3>Exact transfer replay</h3>
+    <p>{count} of {MAX_REPLAY_OPERATIONS} transfers recorded. {count === MAX_REPLAY_OPERATIONS
+      ? 'Export before resetting or changing fixtures to start a new session.'
+      : 'Export to keep this session. Verification never changes the current grid.'}</p>
+    <div className="exact-clutch-controls">
+      <button type="button" disabled={!count} onClick={exportReplay}>Export pocket replay</button>
+      <label>Verify pocket replay file<input type="file" accept=".json,application/json" onChange={verify} /></label>
+    </div>
+    <p aria-live="polite">{check}</p>
+  </div>;
+}
+
 export function ExactPocketExplorer() {
   const [fixture, setFixture] = useState('impulse');
   const [address, setAddress] = useState([]);
   const [edit, setEdit] = useState(null);
   const destination = useRef(null);
-  const original = useMemo(() => decomposePocketSquare(
-    Array.from({ length: cellCount }, (_, i) => fixtures[fixture].value(i)), depth), [fixture]);
+  const original = useMemo(() => createReplayFixture(fixture), [fixture]);
   const packet = edit?.packet ?? original;
   const view = useMemo(() => inspectPocketSquare(packet, address, { expand: true }), [packet, address]);
+  const applyTransfer = next => setEdit(previous => {
+    const operations = previous?.operations ?? [];
+    if (operations.length >= MAX_REPLAY_OPERATIONS) return previous;
+    const { source, target, amount } = next.receipt;
+    return { ...next, operations: [...operations, { from: source.address, to: target.address, amount }] };
+  });
   const open = path => {
     setAddress(path);
     destination.current?.focus();
@@ -102,7 +154,7 @@ export function ExactPocketExplorer() {
         <p>Open a 3×3 split and follow one pocket down to the original cell. This fixture is separate from the live formation above.</p>
       </div>
       <label>Exact grid fixture<select value={fixture} onChange={e => { setFixture(e.target.value); setAddress([]); setEdit(null); }}>
-        {Object.entries(fixtures).map(([key, data]) => <option key={key} value={key}>{data.label}</option>)}
+        {Object.entries(REPLAY_FIXTURES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
       </select></label>
     </header>
     <nav className="exact-pocket-nav" aria-label="Exact pocket path">
@@ -127,7 +179,8 @@ export function ExactPocketExplorer() {
       </button>)}
     </div>}
     {!view.children && <PocketClutch key={fixture + ':' + address.join('.')} address={address}
-      packet={packet} onTransfer={setEdit} />}
+      packet={packet} onTransfer={applyTransfer} full={edit?.operations.length >= MAX_REPLAY_OPERATIONS} />}
     {edit && <TransferReceipt receipt={edit.receipt} open={open} />}
+    <ReplayControls fixture={fixture} edit={edit} />
   </section>;
 }
