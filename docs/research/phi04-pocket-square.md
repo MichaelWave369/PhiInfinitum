@@ -52,3 +52,14 @@ packet construction still visits the entire source. Only visited records
 are validated. Use full reconstruction if all records must be validated.
 No packet format or visual-lab changes; this is the exact reader that a
 future zoom view can call.
+
+## Φ06 · Exact Pocket Explorer
+
+In the existing laboratory, follow **Exact Pocket Explorer** and open
+any of the nine children by click or keyboard. The corner impulse
+starts at mean 1; opening 8 → 8 → 8 finds 729 in cell (26, 26). The
+signed rational ramp includes negative and fractional cells. Go up or
+return to the root without reconstructing the square. Each view shows
+its exact mean or cell value, bounds and number of residual records read.
+The source fixtures are built in memory, not imported from the live
+formation. The explorer does not alter the formation or its export.
