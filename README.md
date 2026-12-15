@@ -23,7 +23,7 @@ Browser verification: run `npx playwright-core install chromium`, start `npm run
 
 ## First Machine
 
-[Φ04 · Pocket Square](docs/research/phi04-pocket-square.md) splits and reconstructs bounded rational grids exactly. It is a separate reference module; the interactive laboratory does not use it yet.
+[Φ04 · Pocket Square](docs/research/phi04-pocket-square.md) splits and reconstructs bounded rational grids exactly. Open **Exact Pocket Explorer** in the lab to drill through a corner impulse or signed rational ramp. The exact reader is separate from the floating-point formation simulation.
 
 ## Research boundary
 

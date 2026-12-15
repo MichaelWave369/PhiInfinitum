@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {buildGraph,seedState,step,metrics,transformState} from './engine.js';
+import {ExactPocketExplorer} from './pocket-explorer.jsx';
 import './style.css';
 
 const fmt=(x,n=3)=>x.toFixed(n);
@@ -53,7 +54,7 @@ function Formation({graph,topology,setTopology,radius,setRadius,depth,setDepth,s
   const slider=(label,key)=><label className="range"><span>{label}<b>{Math.round(opts[key]*100)}%</b></span><input type="range" min="0" max="1" step=".05" value={opts[key]} onChange={e=>update(key,+e.target.value)}/></label>;
   return <main>
     <header><div className="brand"><div className="mark">Φ</div><div><div className="eyebrow">PHI369 LABS / RESEARCH SYSTEMS</div><h1>Infinitum <span>R0.1</span></h1></div></div><div className="status"><i className={running?'live':''}/> {running?'EVOLVING':'PAUSED'} · CPU REFERENCE</div></header>
-    <section className="intro"><div><div className="eyebrow accent">OPERATION 01 · FIRST FORMATION</div><h2>Recursive Formation Laboratory</h2><p>Explore geometry, clutch engagement and resonance as computational operators.</p></div><button className="secondary" onClick={save}>↓ Export evidence</button></section>
+    <section className="intro"><div><div className="eyebrow accent">OPERATION 01 · FIRST FORMATION</div><h2>Recursive Formation Laboratory</h2><p>Explore geometry, clutch engagement and resonance as computational operators.</p></div><div className="buttons"><a className="exact-explorer-link" href="#exact-pocket-explorer">↓ Exact Pocket Explorer</a><button className="secondary" onClick={save}>↓ Export evidence</button></div></section>
     <div className="workspace">
       <aside className="panel controls">
         <h3>Formation parameters</h3>
@@ -93,6 +94,7 @@ function Formation({graph,topology,setTopology,radius,setRadius,depth,setDepth,s
         <section className="panel inspector"><h3>Pocket inspector</h3>{selection?<><div className="address">{selection.id}</div><div className="metrics"><div><span>Value</span><strong>{fmt(state.values[selected],5)}</strong></div><div><span>Phase (rad)</span><strong>{fmt(state.phases[selected],5)}</strong></div><div><span>Scale address</span><strong>{selection.scale}</strong></div></div><button className="full" onClick={()=>update('disabled',opts.disabled.includes(selection.id)?opts.disabled.filter(x=>x!==selection.id):[...opts.disabled,selection.id])}>{opts.disabled.includes(selection.id)?'Engage pocket':'Disengage pocket'}</button><button className="full" disabled={selection.level+1>=depth} onClick={()=>{setParent(selected);setSelected(null);}}>Open nested formation →</button></>:<p className="hint">Select any pocket to inspect, isolate, or enter its nested formation.</p>}</section>
       </aside>
     </div>
+    <ExactPocketExplorer/>
     <footer><span>ΦInfinitum · R0.1 candidate · deterministic reference model</span><span>Experimental algorithms, not proof of intelligence or physical holography.</span></footer>
   </main>;
 }
