@@ -65,6 +65,17 @@ await explorer.getByRole('status').getByText(/5 of 91 residual records changed/)
 await explorer.getByRole('button',{name:'Open transfer target'}).click();
 await explorer.getByRole('heading',{name:'Exact pocket: 0 / 0 / 0',exact:true}).waitFor();
 await explorer.getByText('Exact cell: 1/3',{exact:true}).waitFor();
+await explorer.getByLabel('Exact transfer amount').fill('2/5');
+await explorer.getByRole('button',{name:'Apply exact transfer'}).click();
+await explorer.getByText('Exact cell: -1/15',{exact:true}).waitFor();
+const pocketDownloadPromise = page.waitForEvent('download');
+await explorer.getByRole('button',{name:'Export pocket replay'}).click();
+const pocketDownload = await pocketDownloadPromise;
+assert.equal(pocketDownload.suggestedFilename(), 'phiinfinitum-pocket-replay-v1.json');
+const chunks = [];
+for await (const chunk of await pocketDownload.createReadStream()) chunks.push(chunk);
+const pocketBytes = Buffer.concat(chunks);
+
 
 await explorer.getByRole('button',{name:'Up one pocket'}).click();
 assert.equal(await explorer.getByRole('button',{name:/Open child/}).count(),9);
@@ -75,6 +86,19 @@ await child(0).click(); await child(0).click(); await child(0).click();
 await explorer.getByText('Exact cell: -52',{exact:true}).waitFor();
 await explorer.getByRole('button',{name:'Back to exact root'}).click();
 assert.equal(await page.locator('.mono').textContent(),'TICK 000000');
+assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+await page.reload();
+await explorer.getByRole('heading',{name:'Exact pocket: Root'}).waitFor();
+const verifyReplay = buffer => explorer.getByLabel('Verify pocket replay file')
+  .setInputFiles({name:'test-replay.json', mimeType:'application/json', buffer});
+await verifyReplay(pocketBytes);
+await explorer.getByText('Replay matches: 2 transfers, 729 exact coefficients.').waitFor();
+await explorer.getByText('Exact mean: 1',{exact:true}).waitFor();
+assert.ok(await explorer.getByRole('button',{name:'Export pocket replay'}).isDisabled());
+const altered = JSON.parse(pocketBytes.toString());
+altered.result[1] = '0';
+await verifyReplay(Buffer.from(JSON.stringify(altered)));
+await explorer.getByText(/Replay refused: Recorded final state does not match replay/).waitFor();
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
 assert.deepEqual(errors,[]);
 console.log('Chromium smoke passed: 19/7/13 nodes, step/run/pause, isolation, drilldown, symmetry, export, mobile no overflow, no page errors.');
