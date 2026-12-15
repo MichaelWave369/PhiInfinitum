@@ -18,3 +18,9 @@
 .exact-clutch input { width: min(170px, 100%); padding: 9px; border: 1px solid var(--line); border-radius: 7px; background: #0a1423; color: inherit; }
 .exact-clutch [role=alert] { color: #ffc8a0; }
 .exact-clutch-receipt { border-left: 2px solid var(--cyan); padding-left: 12px; }
+.exact-replay-steps { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: clamp(8px, 3vw, 18px); }
+.exact-replay-nav { display: flex; align-items: end; flex-wrap: wrap; gap: 8px; }
+.exact-replay-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; max-width: 540px; }
+.exact-replay-grid li { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; padding: 6px; border: 1px solid var(--line); border-radius: 7px; font-size: 12px; }
+.exact-replay-grid li.changed { color: var(--cyan); border-color: #47887e; background: #122e36; }
+.exact-replay-grid small { color: var(--muted); }

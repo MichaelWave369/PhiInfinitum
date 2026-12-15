@@ -93,12 +93,25 @@ const verifyReplay = buffer => explorer.getByLabel('Verify pocket replay file')
   .setInputFiles({name:'test-replay.json', mimeType:'application/json', buffer});
 await verifyReplay(pocketBytes);
 await explorer.getByText('Replay matches: 2 transfers, 729 exact coefficients.').waitFor();
+const replay = explorer.getByRole('region',{name:'Verified replay steps'});
+await replay.getByRole('heading',{name:'Step 1: transfer 1/3'}).waitFor();
+assert.ok(await replay.getByRole('button',{name:'Previous step'}).isDisabled());
+assert.equal(await replay.getByRole('listitem').filter({hasText:'1/243'}).count(),1);
+assert.equal(await replay.getByText('Changed',{exact:true}).count(),2);
+await replay.getByRole('button',{name:'Next step'}).click();
+await replay.getByText('Source 0 / 0 / 0: 1/3 → -1/15',{exact:true}).waitFor();
+assert.equal(await replay.getByText('Unchanged',{exact:true}).count(),9);
+assert.ok(await replay.getByRole('button',{name:'Next step'}).isDisabled());
+await replay.getByLabel('Replay step').selectOption('0');
+await replay.getByRole('heading',{name:'Step 1: transfer 1/3'}).waitFor();
+
 await explorer.getByText('Exact mean: 1',{exact:true}).waitFor();
 assert.ok(await explorer.getByRole('button',{name:'Export pocket replay'}).isDisabled());
 const altered = JSON.parse(pocketBytes.toString());
 altered.result[1] = '0';
 await verifyReplay(Buffer.from(JSON.stringify(altered)));
 await explorer.getByText(/Replay refused: Recorded final state does not match replay/).waitFor();
+assert.equal(await replay.count(),0);
 assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
 assert.deepEqual(errors,[]);
 console.log('Chromium smoke passed: 19/7/13 nodes, step/run/pause, isolation, drilldown, symmetry, export, mobile no overflow, no page errors.');
