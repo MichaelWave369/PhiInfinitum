@@ -1,7 +1,7 @@
-.mirage{margin-top:20px;padding:24px;display:grid;gap:16px;color:#dce9f8}
+.mirage{margin-top:20px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:16px;color:#dce9f8}
 .mirage h2{font-size:1.7rem;margin:4px 0}.mirage h3{margin:0 0 12px}.mirage p{margin:6px 0;line-height:1.55}
 .mirage-head,.mirage-controls,.mirage-truth{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.mirage-head{justify-content:space-between}.mirage-truth{background:#0c1526;padding:16px;border:1px solid #32445e;border-radius:10px}.mirage-truth span{font:1.4rem monospace}.mirage small{display:block;color:#b3c3db;margin-top:8px}
+.mirage-controls label{min-width:0;max-width:100%}.mirage-head{justify-content:space-between}.mirage-truth{background:#0c1526;padding:16px;border:1px solid #32445e;border-radius:10px}.mirage-truth span{font:1.4rem monospace}.mirage small{display:block;color:#b3c3db;margin-top:8px}
 .mirage-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mirage-view,.mirage-result{padding:16px;border:1px solid #344a64;background:#121d30;border-radius:10px;min-width:0}
 .mirage-view label{display:block;margin:8px 0}.mirage label input:not([type=checkbox]),.mirage textarea{width:100%;margin:6px 0;background:#091323;border:1px solid #536b84;border-radius:6px;color:#eef5ff;padding:8px}.mirage select{max-width:100%;background:#091323;color:#eef5ff;padding:6px}

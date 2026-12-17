@@ -40,3 +40,6 @@ npm run build
 # with built preview running locally on port 4173:
 node scripts/mirage-smoke.mjs
 ```
+
+## CI correction 2026-12-17
+Both initial hosted runs ([push #59](https://github.com/MichaelWave369/PhiInfinitum/actions/runs/50157654961), [PR #60](https://github.com/MichaelWave369/PhiInfinitum/actions/runs/50157719982)) passed reference tests/build/benchmark but failed Chromium at `browser-smoke.mjs:16`: the legacy partial-name `Parent` locator matched both the original `↑ Parent` and the new Mirage `Parent` button. Rename Mirage navigation to `Up Mirage pocket`, make the legacy selector exact, constrain responsive grid/control widths, and chain the existing Mirage smoke after the unchanged legacy assertions. New CI results pending. No mathematical changes, no removed assertions or workflow changes.

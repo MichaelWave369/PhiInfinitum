@@ -13,7 +13,7 @@ await page.getByRole('button',{name:'Disengage pocket',exact:true}).click();
 await page.getByRole('button',{name:'Engage pocket',exact:true}).waitFor();
 await page.getByRole('button',{name:'Open nested formation'}).click();
 assert.equal(await page.getByRole('button',{name:/Select pocket/}).count(),7);
-await page.getByRole('button',{name:'Parent'}).click();
+await page.getByRole('button',{name:'↑ Parent',exact:true}).click();
 await page.getByRole('button',{name:'Rotate',exact:false}).first().click();
 await page.getByRole('button',{name:'Mirror',exact:false}).click();
 await page.getByRole('button',{name:'Run',exact:false}).click();
