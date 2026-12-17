@@ -2,6 +2,7 @@ import React,{useEffect,useMemo,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {buildGraph,seedState,step,metrics,transformState} from './engine.js';
 import {ExactPocketExplorer} from './pocket-explorer.jsx';
+import {MirageObservatory} from './mirage/observatory.jsx';
 import './style.css';
 
 const fmt=(x,n=3)=>x.toFixed(n);
@@ -95,7 +96,9 @@ function Formation({graph,topology,setTopology,radius,setRadius,depth,setDepth,s
       </aside>
     </div>
     <ExactPocketExplorer/>
+    <MirageObservatory/>
     <footer><span>ΦInfinitum · R0.1 candidate · deterministic reference model</span><span>Experimental algorithms, not proof of intelligence or physical holography.</span></footer>
   </main>;
 }
 createRoot(document.getElementById('root')).render(<Lab/>);
+

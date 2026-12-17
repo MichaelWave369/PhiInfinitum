@@ -33,6 +33,10 @@ node scripts/verify-pocket-replay.mjs phiinfinitum-pocket-replay-v1.json
 adds an exact signed-index Fibonacci model and an observation/reconstruction
 experiment, plus a research register for the broader questions.
 
+## Operation ΦMirage — First Reflection (M01 candidate)
+
+The Observatory below Exact Pocket Explorer compares two bounded synthetic lenses, exact mirror transforms, rank/nullity, and explicit local receipt replay. See [M01 contract and implementation evidence](docs/research/mirage-m01.md). This is a partial research candidate, not a verified release.
+
 ## Research boundary
 
 This is an explicit graph diffusion and coupled-oscillator model, not a new physical theory, proof of holography, intelligence, or speedup. Decimal scale labels represent hierarchy, not physical sizes. Symmetry reconstruction is reversible permutation, not recovery of arbitrary missing information. Fixed isolation addresses can break symmetry. The UI is a view into real reference state, not a separate physics simulator.
@@ -52,3 +56,4 @@ See [controlling scope and model](docs/first-formation.md), [verification protoc
 XiPhiOmega, Altermath, Nested Bubble/Blob Gear, Infinite Pocket Square Hologram Mesh, PhiStream, PhiGenesis, and PhiEpisteme are intended research relationships, not imported dependencies. Rust, CUDA, OpenCL, NPU and external repository integration are deferred pending independent validation and profiling.
 
 Human release authority remains with the creator.
+
