@@ -1,0 +1,3 @@
+# R32 — exact payload residency in bounded synthetic tiers
+
+Compare LRU, LFU and a declared dependency-fanout heuristic over identical logical hot/warm budgets. Cold residuals are retained in separately counted backing storage; a short summary is not compression. Reconstruct exact rational output on a cold lookup and keep logical cells and a cost proxy separate from physical memory, storage I/O and inference latency. Pin each recipe and refuse tamper, missing parents and cycle-prone ordering. Fixture snapshots enforce canonical bytes and a separate digest; filesystem durability and production process accounting are not implied. PhiMemory9 remains a reported peer contract until independently replayed; no browser manipulation.
