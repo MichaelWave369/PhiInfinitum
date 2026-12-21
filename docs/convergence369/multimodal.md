@@ -1,0 +1,3 @@
+# R22 — explicitly synthetic multispectral observations
+
+Seven declared linear lens families: visible intensity, range, thermal, radar radial velocity, acoustic pressure, inertial acceleration, and magnetic flux density. Each has its own fabricated calibration scale and dimension vector. Normalize using known calibration and deterministic bounded disturbance model before QR; raw K, Pa, m/s and tesla are never added. Single scalar modalities do not observe three latent coordinates; missing/ambiguous cases survive. Seeded truth-known synthetic fixture tests recovery and noise sensitivity; not actual sensors, hardware or real-world calibration.
