@@ -1,0 +1,332 @@
+{
+  "schema": "phiconvergence.campaign.v1",
+  "operation": "PHIINF-CONVERGENCE369-001",
+  "directiveSha256": "6a2ed1a593797df1fcd6d697f9d91437a22e9f8e4299429560e19800ae49cf5d",
+  "baseline": {
+    "head": "86b8844136c84a321ddad206a66f8fbc944fc5eb",
+    "tree": "2ea1c32291e15b7e2565c9c6ca41ed37fddd2ef0",
+    "lockfileSha256": "c7cbd158302d7793e404077487c281c2323f6525b2bcd0890d7091bf33ffa468"
+  },
+  "peerCandidates": {
+    "Altermath": "9506ff78dec6e14b5006039b87cc34aba33d0bc9",
+    "PhiGenesis": "0ea4c24a3b0961fccf7d38cf2d8445e24df391bc",
+    "PhiField": "c1d8d453c7cb3ae65fbcc2bed1236cc83dc69e90",
+    "PhiLemma": "548a55cd24540b4b7741bd5e245c0e9b9923367d",
+    "PhiEquivalence": "8338efa3d6038270ba6f55242c50ade14d51ce68",
+    "Fibfinity369": "32f34994b5d45f6fdb311466b1225ae5ca7e985e",
+    "PhiEmergence": "4ddb8e1ad1890b973a5309862b8588abc133c381",
+    "PhiPopulation": "2b27a0b09861c78512fabc4740603684510c62a1",
+    "PhiLibertas": "5eb1acdd885867cf2f6481e36170bfe4fde964ba",
+    "PhiMemory9": "a5fad3c4c4e6e5c0f6225741daffbb1d91f8c13b",
+    "NBGPocketMesh": "7912d5bab40effb621906833f0ab83bad511018f",
+    "XiPhiOmega": "6d9266b4d19ee69639f89c497e0ff741f84eeaf3",
+    "PhiStream": "3dbffe98092bb17843c6ed3d4ff6b129c71a7436",
+    "PhiLinux": "1ed4170999050eeb6b7b34f4ba647ed72e29a931",
+    "PhiMadaPrime": "c1fac41bdc6a3813e4da1bd86f7a0b3b1b92aef8",
+    "SuperPhiVessel": "74368e67fe59faecf42d1b9b6d752e9623981e10"
+  },
+  "rungs": [
+    {
+      "id": "R00",
+      "title": "Canonical reconnaissance and mission lock",
+      "prerequisites": []
+    },
+    {
+      "id": "R01",
+      "title": "Baseline replay and compatibility harness",
+      "prerequisites": [
+        "R00"
+      ]
+    },
+    {
+      "id": "R02",
+      "title": "Typed research envelopes and strict manifests",
+      "prerequisites": [
+        "R01"
+      ]
+    },
+    {
+      "id": "R03",
+      "title": "Altermath operator language",
+      "prerequisites": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R04",
+      "title": "Fibfinity signed recurrence",
+      "prerequisites": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R05",
+      "title": "Multidimensional and path-dependent recurrences",
+      "prerequisites": [
+        "R03",
+        "R04"
+      ]
+    },
+    {
+      "id": "R06",
+      "title": "Polyhedral mesh, duality and topology",
+      "prerequisites": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R07",
+      "title": "Recursive Blobble/pocket formations",
+      "prerequisites": [
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "id": "R08",
+      "title": "Clutch, phase and coupling mechanics",
+      "prerequisites": [
+        "R07"
+      ]
+    },
+    {
+      "id": "R09",
+      "title": "Pocket boundary calculus and minimal shared core",
+      "prerequisites": [
+        "R07"
+      ]
+    },
+    {
+      "id": "R10",
+      "title": "PhiColosseum graph topology",
+      "prerequisites": [
+        "R06",
+        "R07"
+      ]
+    },
+    {
+      "id": "R11",
+      "title": "Diffusion, graph spectra and dynamical stability",
+      "prerequisites": [
+        "R10"
+      ]
+    },
+    {
+      "id": "R12",
+      "title": "Physical dimensions and numerical coincidences",
+      "prerequisites": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R13",
+      "title": "Discrete geometry and curvature",
+      "prerequisites": [
+        "R06",
+        "R12"
+      ]
+    },
+    {
+      "id": "R14",
+      "title": "Electroviscous lift source reconstruction",
+      "prerequisites": [
+        "R00",
+        "R12"
+      ]
+    },
+    {
+      "id": "R15",
+      "title": "Coupled electrokinetic reference",
+      "prerequisites": [
+        "R12",
+        "R14"
+      ]
+    },
+    {
+      "id": "R16",
+      "title": "Actual lift law and saturation",
+      "prerequisites": [
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "id": "R17",
+      "title": "Boundary emergence and coupled response",
+      "prerequisites": [
+        "R08",
+        "R15"
+      ]
+    },
+    {
+      "id": "R18",
+      "title": "PhiSpectrum arithmetic benchmark",
+      "prerequisites": [
+        "R02"
+      ]
+    },
+    {
+      "id": "R19",
+      "title": "Spectral candidate operators and BSD inquiry",
+      "prerequisites": [
+        "R11",
+        "R18"
+      ]
+    },
+    {
+      "id": "R20",
+      "title": "PhiMirage multi-lens projection",
+      "prerequisites": [
+        "R01",
+        "R02"
+      ]
+    },
+    {
+      "id": "R21",
+      "title": "Inverse problem fusion",
+      "prerequisites": [
+        "R20"
+      ]
+    },
+    {
+      "id": "R22",
+      "title": "Multispectral synthetic observatory",
+      "prerequisites": [
+        "R12",
+        "R21"
+      ]
+    },
+    {
+      "id": "R23",
+      "title": "Nine equivalence classes and peer replay",
+      "prerequisites": [
+        "R11",
+        "R21"
+      ]
+    },
+    {
+      "id": "R24",
+      "title": "Logical time and causal pocket paths",
+      "prerequisites": [
+        "R03",
+        "R07"
+      ]
+    },
+    {
+      "id": "R25",
+      "title": "PhiLemma and formal proof fragments",
+      "prerequisites": [
+        "R04",
+        "R09",
+        "R21"
+      ]
+    },
+    {
+      "id": "R26",
+      "title": "Minimal-core interoperability and XiPhiOmega",
+      "prerequisites": [
+        "R09",
+        "R23"
+      ]
+    },
+    {
+      "id": "R27",
+      "title": "PhiGenesis constructive discovery",
+      "prerequisites": [
+        "R03",
+        "R10"
+      ]
+    },
+    {
+      "id": "R28",
+      "title": "Synthetic PhiPopulation world",
+      "prerequisites": [
+        "R10",
+        "R27"
+      ]
+    },
+    {
+      "id": "R29",
+      "title": "PhiLibertas agency and Guardian",
+      "prerequisites": [
+        "R02",
+        "R28"
+      ]
+    },
+    {
+      "id": "R30",
+      "title": "PhiEmergence and ANC mock economy",
+      "prerequisites": [
+        "R28",
+        "R29"
+      ]
+    },
+    {
+      "id": "R31",
+      "title": "Cross-coupling-inspired resource routing",
+      "prerequisites": [
+        "R10",
+        "R17",
+        "R28"
+      ]
+    },
+    {
+      "id": "R32",
+      "title": "PhiMemory9 recursive residency and reconstruction",
+      "prerequisites": [
+        "R07",
+        "R26",
+        "R31"
+      ]
+    },
+    {
+      "id": "R33",
+      "title": "Ecosystem conformance and safe interop",
+      "prerequisites": [
+        "R23",
+        "R25",
+        "R26",
+        "R29",
+        "R30",
+        "R32"
+      ]
+    },
+    {
+      "id": "R34",
+      "title": "Unified Φ369 Recursive Observatory",
+      "prerequisites": [
+        "R11",
+        "R13",
+        "R16",
+        "R19",
+        "R22",
+        "R24",
+        "R31",
+        "R33"
+      ]
+    },
+    {
+      "id": "R35",
+      "title": "Whole-system experiment and adversarial acceptance",
+      "prerequisites": [
+        "R08",
+        "R09",
+        "R17",
+        "R22",
+        "R23",
+        "R24",
+        "R30",
+        "R31",
+        "R32",
+        "R34"
+      ]
+    },
+    {
+      "id": "R36",
+      "title": "Convergence seal and offline delivery",
+      "prerequisites": [
+        "R35"
+      ]
+    }
+  ]
+}
