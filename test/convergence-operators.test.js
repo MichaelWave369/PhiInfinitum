@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {linear,identity,apply,compose,commutator,inverse,orderedPath} from '../src/convergence/operators.js';
+const pairs=v=>v.map(n=>[String(n),'1']);
+const matrix=(id,m,from='Q',to='Q')=>linear({id,from,to,matrix:m.map(pairs)});
+const X=matrix('X',[[1,1],[0,1]]),Y=matrix('Y',[[1,0],[1,1]]),B=matrix('B',[[2,0],[0,3]]);
+test('R03 composition uses a typed forward path and fails on forbidden transitions',()=>{
+ const x=pairs([1,2]);
+ assert.deepEqual(orderedPath([Y,X],x).output,pairs([4,3]));
+ assert.deepEqual(orderedPath([X,Y],x).output,pairs([3,5]));
+ assert.deepEqual(commutator(X,Y).matrix,[pairs([1,0]),pairs([0,-1])]);
+ assert.deepEqual(compose(X,compose(Y,B)).matrix,compose(compose(X,Y),B).matrix);
+ assert.deepEqual(compose(X,identity(2)).matrix,X.matrix);
+ assert.deepEqual(apply(compose(inverse(X),X),x),x);
+ assert.throws(()=>inverse(matrix('S',[[1,2],[2,4]])),/SINGULAR/);
+ assert.throws(()=>compose(identity(1),X),/COMPOSITION_DOMAIN/);
+ assert.throws(()=>orderedPath([X,identity(2,'Z')],x),/PATH_DOMAIN/);
+ assert.throws(()=>apply(identity(1,'N'),pairs([-1])),/INPUT_DOMAIN/);
+ assert.throws(()=>matrix('NonTotal',[[-1]],'Z','N'),/CODOMAIN/);
+ assert.throws(()=>linear({...X,script:'run'}),/SCHEMA/);
+ assert.throws(()=>orderedPath(Array(25).fill(X),x),/PATH_LIMIT/);
+});
