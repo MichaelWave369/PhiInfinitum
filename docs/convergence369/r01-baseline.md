@@ -1,0 +1,7 @@
+# R01 — legacy compatibility, independent replay
+
+R00 PR #17 merged at `f8b549ac508a0cf5f43a6a322348eea51071a8dd`. Existing browser and reference jobs passed on [PR head](https://github.com/MichaelWave369/PhiInfinitum/actions/runs/50725169732) and [resulting main](https://github.com/MichaelWave369/PhiInfinitum/actions/runs/50725400740).
+
+`node scripts/convergence-baseline.mjs` replays current square/hex placements, two-depth weighted coupling, disabled root, symmetry recovery, two depth-3 pocket fixtures and signed recurrence. It uses production entry points and has no app-data/network actions. `python3 scripts/convergence-baseline-oracle.py` independently enumerates graph incidence, applies scalar flux/phase updates, indexes flat rational cells after two transfers, checks signed matrix entries against additive recurrence, and runs the existing independent Mirage oracle.
+
+Observed: two formation graphs, 1,458 exact cells, 65 signed matrices, 12 reflection cases and 36 lens-budget selections. Two local Node 24/Linux runs agreed byte for byte (SHA-256 `10d6c84f2c6c0c857c3a19e9b8a5c3f28be499dd84a2977c4a75f957dfab1d3c`). Floating-point comparisons use a declared numerical tolerance rather than a claim of cross-platform bit identity. Existing Chromium controls passed; new machine-based tests cover reset, disabled/unknown pockets, forged final state, authority field and invalid UTF-8. No legacy behavior changed.
