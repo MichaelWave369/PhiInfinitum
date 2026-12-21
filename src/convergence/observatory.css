@@ -1,0 +1,13 @@
+.convergence369{margin-top:1rem;padding:clamp(.75rem,2vw,1.4rem);min-width:0;scroll-margin-top:1rem}
+.convergence369 p{max-width:66ch}
+.convergence-controls{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;min-inline-size:0;margin:0;padding:.85rem;border:1px solid #5b6b84}
+.convergence-controls label{display:flex;flex-wrap:wrap;gap:.45rem;min-width:0;align-items:center}
+.convergence-controls input,.convergence-controls select{max-width:100%}
+.convergence-actions{display:flex;flex-wrap:wrap;gap:.4rem;flex-basis:100%}
+.convergence-scope{color:#8df0da;font-weight:650}
+.convergence369 svg{width:min(100%,380px);display:block;max-height:285px;background:#111b2a}
+.convergence369 svg line{stroke:#55bcd5;opacity:.6}.convergence369 svg circle{fill:#ffd282}
+.convergence369 svg rect{fill:#71dfc5}.convergence369 svg text{fill:#d4e5ef;font-size:12px}
+.convergence369 pre{max-height:24rem;overflow:auto;width:100%;box-sizing:border-box;white-space:pre-wrap;overflow-wrap:anywhere;padding:.75rem;background:#101926}
+.convergence369 :focus-visible{outline:3px solid #ffd282;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.convergence369 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
