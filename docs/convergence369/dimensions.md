@@ -1,0 +1,3 @@
+# R12 — unit checks before claims
+
+Uses [CODATA 2022](https://physics.nist.gov/cuu/pdf/RevModPhys.97.025002.pdf) constants G, h and c, with G measurement uncertainty distinct from exact definitions. The ratio of Planck length to Planck time equals c by construction, not an independent empirical test. The example uses standard gravity and the explicitly defined 86,400-second day to illustrate fitting a coefficient; it does not reconstruct a private image equation from incomplete text or explain planetary rotation. If the acceleration number is rescaled by 100 and the fitted coefficient is not, the claimed seconds also change 100-fold. Angles remain dimensionless SI quantities with an explicit angle kind, distinct from generic scalar inputs.
