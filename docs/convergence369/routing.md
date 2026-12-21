@@ -1,0 +1,3 @@
+# R31 — contention and routing, in simulated ticks
+
+Identical arrival traces, travel distances, single ring of four worker sites, fixed service/queue budgets. Compare round-robin, shortest path, service-normalized least-loaded and hysteresis/damped pressure with deterministic ties. In-flight work counts against destination queue budgets; completions + pending + drops exactly reconcile. p50/p95 cover completed jobs only, so never compare them without drop and backlog rows. Fairness is Jain's index over completed jobs per site (not customer fairness). Adverse burst, short capacity and skewed-source controls retain failures and no one policy is presumed preferable. This is not real network load, physical pressure or deployment.
