@@ -1,0 +1,25 @@
+{
+  "schema": "phiconvergence.lift-source.v1",
+  "article": "https://arxiv.org/abs/2602.12832v2",
+  "version": "v2",
+  "pdfSha256": "2df603eb21f1343eeb2bb5e26b631e95257d8c6bd6d67661dfdfbce7f7aed2f7",
+  "sourceStatus": "MAPPED",
+  "measurementStatus": "BLOCKED_SOURCE",
+  "plateauObserved": false,
+  "equations": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "comparisonWindowNm": [
+    60,
+    200
+  ],
+  "holdoutUnit": "radius-velocity-run"
+}
