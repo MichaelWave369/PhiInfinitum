@@ -1,0 +1,3 @@
+# R30 — mutually agreed synthetic settlement
+
+A predefined capability must be offered, both simulated parties must consent, a different simulated reviewer must support the result, and a separately modelled permission must match the claim. Only then does integer mock budget move within a single pure run; duplicates, budget and capability errors refuse. No external identity, money, tokens, real wallets or side effects. The isolated null has no joint settlements; the example has one joint settlement under the same initial budgets. That measures only allowed synthetic settlements, not net utility or equivalent real productivity.
