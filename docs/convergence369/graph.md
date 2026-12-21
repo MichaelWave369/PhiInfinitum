@@ -1,0 +1,3 @@
+# R10 — computational topology, not amphitheater physics
+
+The laboratory reports edge budgets, density, weighted all-pairs shortest distances, reachability, global cut cost, and newly disconnected surviving pairs after each removed node. Numerical edge weights are positive and capped; in this demonstration the same input weight is used as distance and cut cost. Those notions need independent typed weights in a real network. Unreachable path and non-finite diameter use null. Comparing complete, star and ring at eight nodes has unequal edge budgets: 28, 7 and 8. Do not treat the shorter complete-graph distance as a budget-matched gain. Dijkstra, cut contraction and explicit small partition enumeration provide separate checks.
