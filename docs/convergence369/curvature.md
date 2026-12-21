@@ -1,0 +1,3 @@
+# R13 — discrete angle deficit
+
+Each vertex receives 2π minus incident angles for a closed local neighborhood, or π minus incident angles at an exposed boundary. The closed path validates manifold incidence via R06. Verified fixtures are the regular Euclidean tetrahedral surface (π at each corner, 4π total) and a simply triangulated planar disk (zero interior deficit, 2π boundary total). Open non-manifold vertex links, self-intersection and general arbitrary input are not certified by the open-fixture lane. Higher-dimensional hinge geometry is conceptual only: in a piecewise-flat d-manifold curvature is concentrated around codimension-two hinges, with a deficit from adjacent dihedral angles; no higher-dimensional solver or general relativity equivalence is established.
