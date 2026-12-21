@@ -1,0 +1,5 @@
+# R16 — analytical source endpoints, generic surrogate, empirical comparison blocked
+
+The tool implements the Eq. 6 scale and separated Eq. 9–10 limits from the mapped [paper](https://arxiv.org/html/2602.12832v2). The prior coefficient is evaluated only as a small-Pe comparison. The enclosed numerical tests independently simplify the equal-charge and cancellation cases, test the asymmetry correction, gap cubed scaling, and dimensionless Péclet scaling. The full finite-Pe spatial PDE / cycle-average Eq. 8 is **not implemented**. An explicitly different, dimensionless even surrogate illustrates possible saturation and must never be plotted as a paper solution or empirical force.
+
+Raw-run or authorized digitization evidence, independently reviewed transcription of the finite-Pe model, and frozen separated holdouts remain required for a real comparison. The window flag is an exploratory ratio check, not empirical validity or certification. No force measurement, data fit, hardware test or experimental replication is reported.
