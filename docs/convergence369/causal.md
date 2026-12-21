@@ -1,0 +1,3 @@
+# R24 — logical time and path order
+
+Separate wall-clock observation metadata, model iteration, physical/proper time and logical process order. This bounded Lamport-style replay uses prior local sequence and named send-dependence edges, not timestamps. Independent add operations commute across valid topological orderings. Concurrent set/add does not, an explicit race witness; replay order is not a physical predestination claim. The work does not infer reversed causality from a conditioned excitation-time statistic. Only predefined synthetic operations are accepted; event payloads cannot run code.
