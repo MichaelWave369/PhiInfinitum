@@ -1,0 +1,3 @@
+# R21 — exact affine solution or pivoted numerical QR
+
+Exact fusion checks frames, shapes and duplicate lenses, and exposes inconsistency, rank deficit and explicit basis. Numerical QR independently computes a column-pivoted Householder least-squares solution, with optional Tikhonov ridge and an untouched holdout row. It reports an R-diagonal ratio as a conditioning indicator, not a certified condition number or confidence interval. No unregularized unique answer is emitted at numerical rank deficiency. Positive controls include a known overdetermined solution and held-out observation; adverse cases contrast complementary vs removed lanes and exact-consistency failure.
